@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chilo Market POS</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Main Content: Catalog -->
+        <main class="catalog-section">
+            <header class="top-bar">
+                <div class="search-container">
+                    <i class="ri-search-line search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por nombre...">
+                </div>
+            </header>
+
+            <div class="categories-bar" id="categoriesContainer">
+                <button class="category-pill active" data-category="all">Todos</button>
+                <!-- Categories will be injected here -->
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be injected here -->
+            </div>
+        </main>
+
+        <!-- Sidebar: Cart -->
+        <aside class="cart-section">
+            <div class="cart-header">
+                <h2><i class="ri-shopping-cart-2-fill"></i> Carrito</h2>
+                <div class="barcode-container">
+                    <i class="ri-barcode-box-line"></i>
+                    <input type="text" id="barcodeInput" placeholder="Escanear Código (Enter)" autofocus>
+                </div>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be injected here -->
+                <div class="empty-cart-message">
+                    <i class="ri-shopping-basket-line"></i>
+                    <p>Carrito vacío</p>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Items</span>
+                        <span id="cartCount">0</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span id="cartTotal">L. 0.00</span>
+                    </div>
+                </div>
+                
+                <div class="cart-actions">
+                    <button id="checkoutBtn" class="btn btn-primary btn-block">
+                        <i class="ri-secured-plan-fill"></i> Realizar Venta
+                    </button>
+                    <button id="salesBtn" class="btn btn-secondary btn-block">
+                        <i class="ri-file-list-3-line"></i> Ventas del Día
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Sales Modal -->
+    <div id="salesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Ventas del Día</h2>
+            <div class="sales-list" id="salesList">
+                <!-- Sales history -->
+            </div>
+            <div class="sales-footer">
+                <h3>Total Vendido: <span id="dailyTotal">L. 0.00</span></h3>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
