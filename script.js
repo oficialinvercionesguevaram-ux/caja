@@ -41,16 +41,36 @@ const productsInput = [
     { id: 39, codigo: "7421600303835", nombre: "Adrenalina Rush", precio: 35.00 },
     { id: 40, "09": "09", nombre: "Jugo de Naranja Leyde", precio: 17.00 },
     { id: 41, codigo: "7421600308700", nombre: "Agua Azul 500ml", precio: 15.00 },
-    { id: 42, codigo: "2015", nombre: "Papas (Libra)", precio: 20.00 },
-    { id: 43, codigo: "1792", nombre: "Cebolla Blanca", precio: 22.00 },
-    { id: 44, codigo: "1822", nombre: "Tomates", precio: 25.00 },
-    { id: 45, codigo: "11163", nombre: "Platano Maduro", precio: 10.00 },
-    { id: 46, codigo: "1895", nombre: "Chile Dulce", precio: 12.00 }
+    // EXISTING VEGETABLES UPDATED WITH IMAGES
+    { id: 42, codigo: "2015", nombre: "Papas (Libra)", precio: 20.00, imagen: "PAPAS_LIBRA.webp" },
+    { id: 43, codigo: "1792", nombre: "Cebolla Blanca", precio: 22.00, imagen: "CEBOLLA_BLANCA.webp" },
+    { id: 44, codigo: "1822", nombre: "Tomates", precio: 25.00, imagen: "TOMATES.webp" },
+    { id: 45, codigo: "11163", nombre: "Platano Maduro", precio: 10.00, imagen: "PLATANO_MADURO.webp" },
+    { id: 46, codigo: "1895", nombre: "Chile Dulce", precio: 12.00, imagen: "CHILE_DULCE.webp" },
+    // NEW VEGETABLES
+    { id: 47, codigo: "1177", nombre: "Achote", precio: 5.00, imagen: "ACHOTE.webp" },
+    { id: 48, codigo: "1898", nombre: "Aguacates", precio: 20.00, imagen: "AGUACATE.webp" },
+    { id: 49, codigo: "413", nombre: "Ajos Frescos", precio: 5.00, imagen: "AJO.webp" },
+    { id: 50, codigo: "2507", nombre: "Apio", precio: 3.00, imagen: "APIO.webp" },
+    { id: 51, codigo: "1176", nombre: "Cebolla Roja", precio: 25.00, imagen: "CEBOLLA_ROJA.webp" },
+    { id: 52, codigo: "2505", nombre: "Culantro Ancho", precio: 7.00, imagen: "CULANTRO_ANCHO.webp" },
+    { id: 53, codigo: "2506", nombre: "Culantro Fino", precio: 16.00, imagen: "CULANTRO_FINO.webp" },
+    { id: 54, codigo: "1891", nombre: "Guineos Verdes", precio: 2.50, imagen: "GUINEOS_VERDES.webp" },
+    { id: 55, codigo: "5561", nombre: "Jalapeño Entero", precio: 22.00, imagen: "JALAPEÑO_ENTERO.webp" },
+    { id: 56, codigo: "00011", nombre: "Limon por Unidad", precio: 3.00, imagen: "LIMON.webp" },
+    { id: 57, codigo: "2059", nombre: "Patastes", precio: 18.00, imagen: "PATASTE.webp" },
+    { id: 58, codigo: "2001", nombre: "Pepino", precio: 12.00, imagen: "PEPINO.webp" },
+    { id: 59, codigo: "639", nombre: "Platano Verde", precio: 10.00, imagen: "PLATANO_VERDE.webp" },
+    { id: 60, codigo: "2000", nombre: "Repollo", precio: 12.00, imagen: "REPOLLO.webp" },
+    { id: 61, codigo: "832123", nombre: "Zanahoria", precio: 18.00, imagen: "ZANAHORIA.webp" }
 ];
 
 // Helper to infer Category
 function inferCategory(name) {
     name = name.toLowerCase();
+    // Check Verduras first to avoid "agua" in "aguacate" matching Bebidas, or "pollo" in "repollo" matching Carnes
+    if (name.includes('papa') || name.includes('cebolla') || name.includes('tomate') || name.includes('platano') || name.includes('chile') || name.includes('achote') || name.includes('aguacate') || name.includes('ajos') || name.includes('apio') || name.includes('culantro') || name.includes('guineo') || name.includes('jalapeño') || name.includes('limon') || name.includes('pataste') || name.includes('pepino') || name.includes('repollo') || name.includes('zanahoria')) return 'Verduras';
+
     if (name.includes('aceite') || name.includes('manteca')) return 'Aceites y Grasas';
     if (name.includes('azucar') || name.includes('cafe')) return 'Abarrotes';
     if (name.includes('avena') || name.includes('espagueti') || name.includes('maseca') || name.includes('sopa')) return 'Granos y Pastas';
@@ -58,7 +78,6 @@ function inferCategory(name) {
     if (name.includes('carne') || name.includes('pollo') || name.includes('cerdo') || name.includes('jamon') || name.includes('chorizo') || name.includes('hot dog') || name.includes('mortadela')) return 'Carnes y Embutidos';
     if (name.includes('jabon') || name.includes('pasta') || name.includes('papel') || name.includes('detergente') || name.includes('suavitel') || name.includes('cloro')) return 'Higiene y Limpieza';
     if (name.includes('coca') || name.includes('adrenalina') || name.includes('jugo') || name.includes('agua')) return 'Bebidas';
-    if (name.includes('papa') || name.includes('cebolla') || name.includes('tomate') || name.includes('platano') || name.includes('chile')) return 'Verduras';
     return 'Otros';
 }
 
@@ -143,8 +162,13 @@ function renderProducts() {
 
         const acronym = product.nombre.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
 
+        const imageHTML = product.imagen
+            ? `<img src="photo/${product.imagen}" alt="${product.nombre}" class="product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+               <div class="product-image-placeholder" style="display:none">${acronym}</div>`
+            : `<div class="product-image-placeholder">${acronym}</div>`;
+
         card.innerHTML = `
-            <div class="product-image-placeholder">${acronym}</div>
+            ${imageHTML}
             <div class="product-info">
                 <h3>${product.nombre}</h3>
                 <div class="code">Code: ${product.codigo}</div>
@@ -190,7 +214,7 @@ function renderCart() {
                 <span class="item-unit-price">L. ${item.precio.toFixed(2)}</span>
             </div>
             <div class="item-controls">
-                <input type="number" class="qty-input" value="${item.qty}" min="1" onchange="updateQty(${item.product_id}, this.value)">
+                <input type="number" class="qty-input" value="${item.qty}" min="0.01" step="0.01" onchange="updateQty(${item.product_id}, this.value)">
                 <span class="item-total">L. ${subtotal.toFixed(2)}</span>
                 <button class="remove-btn" onclick="removeFromCart(${item.product_id})">
                     <i class="ri-delete-bin-line"></i>
@@ -232,7 +256,7 @@ window.removeFromCart = function (productId) {
 }
 
 window.updateQty = function (productId, newQty) {
-    const qty = parseInt(newQty);
+    const qty = parseFloat(newQty);
     if (qty <= 0) {
         removeFromCart(productId);
         return;
